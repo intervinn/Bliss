@@ -9,13 +9,14 @@ public class GameHost : IDisposable
     public GamePlatformType Platform { get; private set; }
     
     private SDLHost _sdl;
+    private GameOptions _options;
     
-    public GameHost(GamePlatformType platform)
+    public GameHost(GamePlatformType platform, GameOptions options)
     {
         Platform = platform;
         _sdl = new SDLHost(Width, Height);
+        _options = options;
     }
-
     
     public bool IsRunning()
     {
@@ -35,7 +36,9 @@ public class GameHost : IDisposable
 
     public void Render()
     {
-        
+        _sdl.Renderer.Clear();
+        _sdl.Renderer.SetBackground(new Color(255, 155, 255));
+        _sdl.Renderer.Present();
     }
 
     public void Close()
